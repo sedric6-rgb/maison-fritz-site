@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-in">
         <div>
-          <Image src="/logo/logo-blanc.png" alt="Maisons Fritz" width={900} height={233} />
+          <Image src="/logo/logo-blanc.png" alt="Maisons Fritz" width={440} height={114} />
           <p>Construction, rénovation et gestion immobilière à Pointe-Noire et à Brazzaville.</p>
         </div>
         <nav aria-label="Pied de page">

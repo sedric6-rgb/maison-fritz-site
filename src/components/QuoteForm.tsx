@@ -1,9 +1,12 @@
 "use client";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { PROJECT_TYPES, SITE, whatsappLink } from "@/data/site";
 
-export function QuoteForm({ project, mode }: { project: string; mode: "devis" | "rdv" }) {
-  const [kind, setKind] = useState(mode);
+export function QuoteForm() {
+  const query = useSearchParams();
+  const project = PROJECT_TYPES.find((p) => p === query.get("projet")) || "";
+  const [kind, setKind] = useState<"devis" | "rdv">(query.get("type") === "rdv" ? "rdv" : "devis");
   const [message, setMessage] = useState("");
 
   function submit(e: React.FormEvent<HTMLFormElement>) {

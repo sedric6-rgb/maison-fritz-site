@@ -1,7 +1,7 @@
 /** Coordonnées et textes communs. Tout ce qui change souvent se trouve dans src/data. */
 export const SITE = {
   name: "Maisons Fritz",
-  url: process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+  url: process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   phoneLabel: "+242 06 593 43 79",
   phone: "+242065934379",
   whatsapp: "242065934379",

@@ -21,7 +21,7 @@ export function Header() {
       <header className="header">
         <div className="wrap header-in">
           <Link href="/" className="brand" onClick={() => setOpen(false)}>
-            <Image src="/logo/logo-noir.png" alt="Maisons Fritz, accueil" width={900} height={233} priority />
+            <Image src="/logo/logo-noir.png" alt="Maisons Fritz, accueil" width={440} height={114} priority />
             <span>Construction et rénovation</span>
           </Link>
           <nav className="nav-desk" aria-label="Menu principal">
