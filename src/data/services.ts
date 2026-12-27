@@ -2,7 +2,7 @@ export type Service = {
   slug: string; title: string; intro: string; project: string; description: string;
   included: { title: string; text: string }[];
   stepsTitle: string; steps: { title: string; text: string }[];
-  note: { title: string; text: string };
+  note?: { title: string; text: string };
 };
 
 export const SERVICES: Record<string, Service> = {
@@ -42,7 +42,6 @@ export const SERVICES: Record<string, Service> = {
       { title: "Nous construisons", text: "Chaque versement correspond à une étape du chantier." },
       { title: "Vous réceptionnez", text: "La maison est vérifiée avec vous et avec l'expert avant la remise des clés." },
     ],
-    note: { title: "Avant de signer", text: "Prenez le temps de lire le contrat et faites-le relire par votre notaire. Nous répondons à toutes ses questions." },
   },
   renovation: {
     slug: "renovation", title: "Redonner vie à une maison fatiguée", project: "Rénovation",

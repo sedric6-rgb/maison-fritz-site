@@ -88,7 +88,7 @@ export function ServicePage({ id }: { id: keyof typeof SERVICES }) {
       <section className={`band${id === "renovation" ? "" : " grey"}`}><div className="wrap">
         <h2>{s.stepsTitle}</h2>
         <ol className="steps">{s.steps.map((i) => <li key={i.title}><h3>{i.title}</h3><p>{i.text}</p></li>)}</ol>
-        <aside className="note"><h3>{s.note.title}</h3><p>{s.note.text}</p></aside>
+        {s.note && <aside className="note"><h3>{s.note.title}</h3><p>{s.note.text}</p></aside>}
       </div></section>
       <Cta project={s.project} />
     </>
