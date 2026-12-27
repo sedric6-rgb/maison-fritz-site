@@ -3,7 +3,7 @@ import Link from "next/link";
 import { whatsappLink } from "@/data/site";
 import { TEAM } from "@/data/team";
 import { SERVICES } from "@/data/services";
-import { BeforeAfter, FacadeDrawing } from "./BeforeAfter";
+import { BeforeAfter } from "./BeforeAfter";
 
 export function Cta({ title = "Parlons de votre projet", project }: { title?: string; project?: string }) {
   return (
@@ -50,12 +50,26 @@ export function TeamList() {
   );
 }
 
-export function ExampleCompare() {
+const ROOMS = [
+  { id: "salon", title: "Le salon", text: "Murs repris et repeints, faux plafond avec spots, nouveau carrelage." },
+  { id: "couloir", title: "Le couloir", text: "Encadrements de portes refaits, murs lissés, éclairage encastré et sol neuf." },
+];
+
+/** Projections (images de synthèse) sur de vraies pièces. Ce ne sont pas des chantiers livrés : garder la mention. */
+export function RenovationCompare() {
   return (
-    <figure className="example">
-      <BeforeAfter label="exemple dessiné d'une façade" before={<FacadeDrawing renovated={false} />} after={<FacadeDrawing renovated />} />
-      <figcaption>Exemple dessiné. Faites glisser pour comparer.</figcaption>
-    </figure>
+    <div className="rooms">
+      {ROOMS.map((r) => (
+        <figure key={r.id}>
+          <BeforeAfter
+            tall label={`${r.title}, état actuel et projet`} tags={["Aujourd'hui", "Le projet"]}
+            before={<Image src={`/photos/${r.id}-actuel.jpg`} alt={`${r.title} avant travaux, peinture verte abîmée`} fill sizes="100vw" />}
+            after={<Image src={`/photos/${r.id}-projet.jpg`} alt={`${r.title}, projection après rénovation, murs blancs et sol effet marbre`} fill sizes="100vw" />}
+          />
+          <figcaption><strong>{r.title}</strong>{r.text} Photo actuelle et image de synthèse du projet.</figcaption>
+        </figure>
+      ))}
+    </div>
   );
 }
 
@@ -84,7 +98,7 @@ export function ServicePage({ id }: { id: keyof typeof SERVICES }) {
         <h2>Ce que nous prenons en charge</h2>
         <dl className="included">{s.included.map((i) => <div key={i.title}><dt>{i.title}</dt><dd>{i.text}</dd></div>)}</dl>
       </div></section>
-      {id === "renovation" && <section className="band grey"><div className="wrap split"><div><h2>La différence se voit tout de suite</h2><p>Chaque rénovation est photographiée avant, pendant et après les travaux.</p><Link className="textlink" href="/realisations">Voir la page avant / après</Link></div><ExampleCompare /></div></section>}
+      {id === "renovation" && <section className="band grey"><div className="wrap"><h2>Voyez le résultat avant de commencer</h2><p className="lead">Un exemple de projet sur de vraies pièces à rénover. Faites glisser la barre jaune.</p><RenovationCompare /></div></section>}
       <section className={`band${id === "renovation" ? "" : " grey"}`}><div className="wrap">
         <h2>{s.stepsTitle}</h2>
         <ol className="steps">{s.steps.map((i) => <li key={i.title}><h3>{i.title}</h3><p>{i.text}</p></li>)}</ol>
