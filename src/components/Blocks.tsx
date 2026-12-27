@@ -59,6 +59,20 @@ export function ExampleCompare() {
   );
 }
 
+/** Projection (image de synthèse) sur un vrai terrain. Ce n'est pas un chantier livré : garder la mention. */
+export function ProjectCompare() {
+  return (
+    <figure className="example">
+      <BeforeAfter
+        label="terrain actuel et maison en projet" tags={["Le terrain", "Le projet"]}
+        before={<Image src="/photos/terrain.jpg" alt="Terrain herbeux dans un quartier d'habitation" fill sizes="100vw" />}
+        after={<Image src="/photos/projet-villa.jpg" alt="Projection d'une villa moderne de plain-pied avec clôture et portail" fill sizes="100vw" />}
+      />
+      <figcaption>Photo du terrain et image de synthèse du projet. Faites glisser pour comparer.</figcaption>
+    </figure>
+  );
+}
+
 export function ServicePage({ id }: { id: keyof typeof SERVICES }) {
   const s = SERVICES[id];
   return (

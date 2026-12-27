@@ -63,7 +63,7 @@ img{max-width:100%;height:auto}
 
 .band{padding-block:56px}.grey{background:var(--beton)}
 .band h2{max-width:24ch}
-.split{display:grid;gap:28px}.split p+.btn,.split p+.textlink{margin-top:18px}.split h2+p{margin-top:16px}
+.split{display:grid;gap:28px}.split p+.btn,.split p+.textlink{margin-top:18px}.split h2+p,.split p+p{margin-top:16px}
 .row-head{display:grid;gap:8px;margin-bottom:28px}
 .offers ul{margin-top:24px;border-top:3px solid var(--encre)}
 .offers a{display:grid;gap:4px;padding:20px 0;border-bottom:1px solid var(--trait);text-decoration:none}

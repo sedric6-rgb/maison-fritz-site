@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { House } from "@/components/House";
-import { Cta, ExampleCompare, TeamList } from "@/components/Blocks";
+import { Cta, ProjectCompare, TeamList } from "@/components/Blocks";
 import { TRADE_GROUPS } from "@/data/trades";
 import { FAQ } from "@/data/advice";
 
@@ -35,8 +35,8 @@ export default function Home() {
       </div></section>
 
       <section className="band"><div className="wrap split">
-        <div><h2>Avant, après : jugez le travail</h2><p>Une rénovation se comprend mieux en images. Chaque chantier terminé sera présenté dans ses deux états.</p><Link className="textlink" href="/realisations">Ouvrir la page avant / après</Link></div>
-        <ExampleCompare />
+        <div><h2>Du terrain vide à votre future maison</h2><p>Voici un exemple de projet imaginé à partir d&apos;un vrai terrain. Et le vôtre, à quoi ressemblera-t-il ?</p><Link className="textlink" href="/realisations">Voir nos projets et travaux</Link></div>
+        <ProjectCompare />
       </div></section>
 
       <section className="band grey"><div className="wrap">
