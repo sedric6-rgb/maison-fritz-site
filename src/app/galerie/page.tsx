@@ -31,7 +31,7 @@ export default function Page() {
         <h2>Les projets</h2>
         <p className="lead">Images de synthèse du résultat prévu.</p>
         <Grid photos={PROJECT_IMAGES} tag="Image de projet" />
-        <Link className="textlink" href="/realisations">Comparer avant et projet</Link>
+        <Link className="textlink" href="/realisations">Comparer avant et après</Link>
       </div></section>
       <Cta />
     </>
