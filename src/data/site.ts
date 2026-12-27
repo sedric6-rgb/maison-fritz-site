@@ -14,10 +14,11 @@ export const whatsappLink = (text: string) =>
 export const NAV = [
   { href: "/construction", label: "Construction" },
   { href: "/renovation", label: "Rénovation" },
-  { href: "/metiers", label: "Travaux et métiers" },
+  { href: "/metiers", label: "Métiers" },
   { href: "/vefa", label: "VEFA" },
   { href: "/gestion-immobiliere", label: "Gestion" },
   { href: "/realisations", label: "Avant / après" },
+  { href: "/galerie", label: "Galerie" },
   { href: "/equipe", label: "Équipe" },
   { href: "/conseils", label: "Conseils" },
 ];
