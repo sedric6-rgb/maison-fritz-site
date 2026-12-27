@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "@fontsource-variable/archivo";
 import "./globals.css";
 import { Header } from "@/components/Header";
@@ -17,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const ld = { "@context": "https://schema.org", "@type": "GeneralContractor", name: SITE.name, url: SITE.url, telephone: SITE.phone, email: SITE.email, areaServed: ["Pointe-Noire", "Brazzaville"] };
   return (
     <html lang="fr"><body>
-      <Header /><main id="contenu">{children}</main><Footer />
+      <Script src="/assistant.js" strategy="lazyOnload" /><Header /><main id="contenu">{children}</main><Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </body></html>
   );
