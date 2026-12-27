@@ -1,31 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/archivo";
+import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import "./globals.css";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Maison Fritz — Immobilier à Pointe-Noire et Brazzaville",
-  description:
-    "Maison Fritz, franchise d'agences immobilières au Congo : vente, location et gestion locative sécurisées à Pointe-Noire et Brazzaville.",
+  metadataBase: new URL(SITE.url),
+  title: { default: "Maisons Fritz | Construction et rénovation au Congo", template: "%s | Maisons Fritz" },
+  description: "Construction de maisons, rénovation, travaux du bâtiment, VEFA et gestion immobilière à Pointe-Noire et Brazzaville.",
+  openGraph: { type: "website", locale: "fr_CG", siteName: "Maisons Fritz" },
 };
+export const viewport: Viewport = { themeColor: "#17426f" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const ld = { "@context": "https://schema.org", "@type": "GeneralContractor", name: SITE.name, url: SITE.url, telephone: SITE.phone, email: SITE.email, areaServed: ["Pointe-Noire", "Brazzaville"] };
   return (
-    <html lang="fr" className="h-full antialiased">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="flex min-h-full flex-col bg-bg text-ink">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </body>
-    </html>
+    <html lang="fr"><body>
+      <Header /><main id="contenu">{children}</main><Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+    </body></html>
   );
 }

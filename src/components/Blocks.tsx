@@ -1,0 +1,82 @@
+import Image from "next/image";
+import Link from "next/link";
+import { whatsappLink } from "@/data/site";
+import { TEAM } from "@/data/team";
+import { SERVICES } from "@/data/services";
+import { BeforeAfter, FacadeDrawing } from "./BeforeAfter";
+
+export function Cta({ title = "Parlons de votre projet", project }: { title?: string; project?: string }) {
+  return (
+    <section className="cta">
+      <div className="wrap cta-in">
+        <div>
+          <h2>{title}</h2>
+          <p>Décrivez votre besoin, même en quelques mots. Nous convenons ensuite d&apos;une visite ou d&apos;un appel.</p>
+        </div>
+        <div className="actions">
+          <Link className="btn btn-dark" href={project ? `/devis?projet=${encodeURIComponent(project)}` : "/devis"}>Demander un devis</Link>
+          <a className="btn btn-line" href={whatsappLink(`Bonjour Maisons Fritz, je vous contacte pour : ${project || "un projet"}.`)} target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function PageHead({ title, intro, children }: { title: string; intro: string; children?: React.ReactNode }) {
+  return (
+    <section className="page-head"><div className="wrap"><h1>{title}</h1><p>{intro}</p>{children}</div></section>
+  );
+}
+
+export function TeamList() {
+  return (
+    <ul className="team">
+      {TEAM.map((m) => (
+        <li key={m.name}>
+          <div className="portrait">
+            {m.photo ? <Image src={m.photo} alt={`${m.name}, ${m.role}`} fill sizes="(max-width:700px) 80vw, 33vw" /> : (
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <path d="M34 200c4-42 30-60 66-60s62 18 66 60z" fill="#15202b" />
+                <path d="M72 144l18 56M128 144l-18 56" stroke="#ffc21a" strokeWidth="10" />
+                <path d="M66 86h68v18c0 24-14 40-34 40s-34-16-34-40z" fill="#8a5a3c" />
+                <path d="M56 88c0-30 18-48 44-48s44 18 44 48z" fill="#ffc21a" /><path d="M48 84h104v10H48z" fill="#e0a500" /><path d="M94 38h12v46H94z" fill="#e0a500" />
+              </svg>
+            )}
+          </div>
+          <h3>{m.name}</h3><p className="role">{m.role}</p><p>{m.does}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function ExampleCompare() {
+  return (
+    <figure className="example">
+      <BeforeAfter label="exemple dessiné d'une façade" before={<FacadeDrawing renovated={false} />} after={<FacadeDrawing renovated />} />
+      <figcaption>Exemple dessiné. Faites glisser pour comparer.</figcaption>
+    </figure>
+  );
+}
+
+export function ServicePage({ id }: { id: keyof typeof SERVICES }) {
+  const s = SERVICES[id];
+  return (
+    <>
+      <PageHead title={s.title} intro={s.intro}>
+        <div className="actions"><Link className="btn btn-yellow" href={`/devis?projet=${encodeURIComponent(s.project)}`}>Demander un devis</Link></div>
+      </PageHead>
+      <section className="band"><div className="wrap">
+        <h2>Ce que nous prenons en charge</h2>
+        <dl className="included">{s.included.map((i) => <div key={i.title}><dt>{i.title}</dt><dd>{i.text}</dd></div>)}</dl>
+      </div></section>
+      {id === "renovation" && <section className="band grey"><div className="wrap split"><div><h2>La différence se voit tout de suite</h2><p>Chaque rénovation est photographiée avant, pendant et après les travaux.</p><Link className="textlink" href="/realisations">Voir la page avant / après</Link></div><ExampleCompare /></div></section>}
+      <section className={`band${id === "renovation" ? "" : " grey"}`}><div className="wrap">
+        <h2>{s.stepsTitle}</h2>
+        <ol className="steps">{s.steps.map((i) => <li key={i.title}><h3>{i.title}</h3><p>{i.text}</p></li>)}</ol>
+        <aside className="note"><h3>{s.note.title}</h3><p>{s.note.text}</p></aside>
+      </div></section>
+      <Cta project={s.project} />
+    </>
+  );
+}

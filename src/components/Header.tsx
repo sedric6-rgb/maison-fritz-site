@@ -1,101 +1,50 @@
 "use client";
-
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-
-const NAV_LINKS = [
-  { href: "/properties", label: "Propriétés" },
-  { href: "/#collections", label: "Collections" },
-  { href: "/guides", label: "Guides" },
-  { href: "/team", label: "Équipe" },
-  { href: "/blog", label: "Blog" },
-  { href: "/careers", label: "Carrières" },
-  { href: "/about#sell-with-us", label: "Confier un bien" },
-];
+import { NAV, SITE, whatsappLink } from "@/data/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
-
+  const path = usePathname();
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", esc);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", esc); };
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-bg/95 backdrop-blur">
-      <div className="wrap flex items-center justify-between py-4">
-        <Link href="/" className="shrink-0">
-          <Image
-            src="/logo/maison-fritz-logo.png"
-            alt="Maison Fritz — Agence immobilière"
-            width={293}
-            height={100}
-            priority
-            className="h-9 w-auto sm:h-10"
-          />
-        </Link>
-
-        <nav className="hidden items-center gap-8 text-[0.95rem] text-ink-soft lg:flex">
-          {NAV_LINKS.map((link, i) => (
-            <Link
-              key={`${link.href}-${i}`}
-              href={link.href}
-              className="transition-colors hover:text-forest-deep"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden lg:block">
-          <Link href="/contact" className="btn btn-primary">
-            Nous contacter
+    <>
+      <a href="#contenu" className="skip">Aller au contenu</a>
+      <header className="header">
+        <div className="wrap header-in">
+          <Link href="/" className="brand" onClick={() => setOpen(false)}>
+            <Image src="/logo/logo-noir.png" alt="Maisons Fritz, accueil" width={900} height={233} priority />
+            <span>Construction et rénovation</span>
           </Link>
-        </div>
-
-        <button
-          type="button"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] lg:hidden"
-        >
-          <span
-            className={`h-px w-6 bg-forest-deep transition-transform ${open ? "translate-y-[6px] rotate-45" : ""}`}
-          />
-          <span className={`h-px w-6 bg-forest-deep transition-opacity ${open ? "opacity-0" : ""}`} />
-          <span
-            className={`h-px w-6 bg-forest-deep transition-transform ${open ? "-translate-y-[6px] -rotate-45" : ""}`}
-          />
-        </button>
-      </div>
-
-      {open && (
-        <div className="border-t border-line bg-bg lg:hidden">
-          <nav className="wrap flex flex-col gap-1 py-6 text-lg">
-            {NAV_LINKS.map((link, i) => (
-              <Link
-                key={`${link.href}-${i}`}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-line-soft py-3 font-display text-forest-deep"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              href="/contact"
-              onClick={() => setOpen(false)}
-              className="btn btn-primary mt-6 w-full justify-center"
-            >
-              Nous contacter
-            </Link>
+          <nav className="nav-desk" aria-label="Menu principal">
+            {NAV.map((n) => <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>)}
           </nav>
+          <Link href="/devis" className="btn btn-yellow header-cta">Demander un devis</Link>
+          <button type="button" className="burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? "Fermer" : "Menu"}</button>
+        </div>
+      </header>
+      {open && (
+        <div className="menu" id="menu">
+          <nav aria-label="Menu mobile">
+            {NAV.map((n) => <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>)}
+          </nav>
+          <Link href="/devis" className="btn btn-yellow" onClick={() => setOpen(false)}>Devis ou rendez-vous</Link>
+          <a className="menu-tel" href={`tel:${SITE.phone}`}>{SITE.phoneLabel}</a>
         </div>
       )}
-    </header>
+      <nav className="mobile-bar" aria-label="Contact rapide">
+        <a href={`tel:${SITE.phone}`}>Appeler</a>
+        <a href={whatsappLink("Bonjour Maisons Fritz, j'ai un projet de travaux.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <Link href="/devis" className="main" onClick={() => setOpen(false)}>Devis</Link>
+      </nav>
+    </>
   );
 }
