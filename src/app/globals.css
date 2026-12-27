@@ -142,7 +142,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
  .band,.abroad{padding-block:88px}.page-head{padding-block:80px}
  .split{grid-template-columns:5fr 7fr;gap:64px;align-items:center}.split.top{align-items:start}
  .quote{grid-template-columns:7fr 4fr}
- .team{grid-template-columns:repeat(3,1fr);gap:28px}
+ .team{grid-template-columns:1fr 1fr;gap:36px 28px}
  .row-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:36px}
  .trade-strip{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;overflow:visible}
  .included{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
@@ -154,6 +154,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
  .footer-in{grid-template-columns:1.2fr 1.2fr 1fr;gap:56px}
 }
 @media(min-width:1000px){
+ .team{grid-template-columns:repeat(4,1fr)}
  .hero-in{grid-template-columns:5fr 7fr;gap:48px;align-items:center;padding-block:48px}
  .house svg{width:100%;margin:0;max-height:min(56vh,520px)}
  .stages{margin:0;padding-inline:4px;gap:6px;flex-wrap:wrap}.stages button{padding-inline:13px;font-size:.95rem}

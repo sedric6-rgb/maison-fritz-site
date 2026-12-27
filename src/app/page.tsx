@@ -40,7 +40,7 @@ export default function Home() {
       </div></section>
 
       <section className="band grey"><div className="wrap">
-        <div className="row-head"><h2>Ceux qui dirigent vos travaux</h2><Link className="textlink" href="/equipe">Découvrir l&apos;équipe</Link></div>
+        <div className="row-head"><h2>L&apos;équipe qui vous accompagne</h2><Link className="textlink" href="/equipe">Découvrir l&apos;équipe</Link></div>
         <TeamList />
       </div></section>
 
