@@ -1,0 +1,16 @@
+{
+  "name": "Maisons Fritz",
+  "short_name": "Maisons Fritz",
+  "description": "Construction et rénovation à Pointe-Noire et Brazzaville",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17426f",
+  "theme_color": "#17426f",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

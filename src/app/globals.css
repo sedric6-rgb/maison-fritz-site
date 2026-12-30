@@ -1,4 +1,4 @@
-@font-face{font-family:"Fritz Display";src:url("/fonts/VraimentRichesDisplay.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Fritz Display";src:url("/fonts/VraimentRichesDisplay.woff2") format("woff2");font-display:swap}
 :root{--plan:#17426f;--plan-deep:#0f3055;--encre:#15202b;--beton:#e9edf0;--trait:#c5ced6;--gris:#4b5966;--jaune:#ffc21a;--blanc:#fff;--display:"Fritz Display",Impact,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}

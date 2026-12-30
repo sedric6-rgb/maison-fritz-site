@@ -63,8 +63,8 @@ export function RenovationCompare() {
         <figure key={r.id}>
           <BeforeAfter
             tall label={`${r.title}, état actuel et projet`} project
-            before={<Image src={`/photos/${r.id}-actuel.jpg`} alt={`${r.title} avant travaux, peinture verte abîmée`} fill sizes="100vw" />}
-            after={<Image src={`/photos/${r.id}-projet.jpg`} alt={`${r.title}, projection après rénovation, murs blancs et sol effet marbre`} fill sizes="100vw" />}
+            before={<Image src={`/photos/${r.id}-actuel.webp`} alt={`${r.title} avant travaux, peinture verte abîmée`} fill sizes="100vw" />}
+            after={<Image src={`/photos/${r.id}-projet.webp`} alt={`${r.title}, projection après rénovation, murs blancs et sol effet marbre`} fill sizes="100vw" />}
           />
           <figcaption><strong>{r.title}</strong>{r.text} Le résultat montré est une image de synthèse.</figcaption>
         </figure>
@@ -79,8 +79,8 @@ export function ProjectCompare() {
     <figure className="example">
       <BeforeAfter
         label="terrain actuel et maison en projet" project
-        before={<Image src="/photos/terrain.jpg" alt="Terrain herbeux dans un quartier d'habitation" fill sizes="100vw" />}
-        after={<Image src="/photos/projet-villa.jpg" alt="Projection d'une villa moderne de plain-pied avec clôture et portail" fill sizes="100vw" />}
+        before={<Image src="/photos/terrain.webp" alt="Terrain herbeux dans un quartier d'habitation" fill sizes="100vw" />}
+        after={<Image src="/photos/projet-villa.webp" alt="Projection d'une villa moderne de plain-pied avec clôture et portail" fill sizes="100vw" />}
       />
       <figcaption>Avant : photo du terrain. Après : image de synthèse du projet. Faites glisser pour comparer.</figcaption>
     </figure>
