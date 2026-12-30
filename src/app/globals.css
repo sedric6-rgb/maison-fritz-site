@@ -160,10 +160,10 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
  .stages{margin:0;padding-inline:4px;gap:6px;flex-wrap:wrap}.stages button{padding-inline:13px;font-size:.95rem}
  .house-text{min-height:3.6em}
 }
-@media(min-width:1180px){
+@media(min-width:1270px){
  .burger,.mobile-bar{display:none}
  .header-in{min-height:88px}.brand img{width:172px}
- .nav-desk{display:flex;gap:clamp(13px,1.6vw,22px)}.nav-desk a{font-size:.97rem;font-weight:600;text-decoration:none;padding:12px 0;border-bottom:3px solid transparent;white-space:nowrap}
+ .nav-desk{display:flex;gap:clamp(12px,1.25vw,22px)}.nav-desk a{font-size:.97rem;font-weight:600;text-decoration:none;padding:12px 0;border-bottom:3px solid transparent;white-space:nowrap}
  .nav-desk a:hover,.nav-desk a[aria-current]{border-color:var(--jaune)}
  .header-cta{display:inline-flex;min-height:46px;padding-inline:18px;white-space:nowrap}
  .footer{padding-bottom:36px}

@@ -9,7 +9,7 @@ const OFFERS = [
   { href: "/renovation", title: "Rénover", text: "Toiture, humidité, électricité, façade ou remise à neuf complète." },
   { href: "/metiers", title: "Faire des travaux", text: "Un seul corps de métier suffit ? Nous intervenons aussi pour ça." },
   { href: "/vefa", title: "Acheter sur plan", text: "Une maison neuve, payée par étapes pendant sa construction." },
-  { href: "/gestion-immobiliere", title: "Faire gérer un bien", text: "Location, loyers et entretien, même si vous vivez à l'étranger." },
+  { href: "/agence-immobiliere", title: "Louer, vendre ou faire gérer", text: "Visite 360° sur téléphone et aucun frais de visite." },
 ];
 
 export default function Home() {

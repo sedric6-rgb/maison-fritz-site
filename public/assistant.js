@@ -33,7 +33,9 @@
     { id: "cloture", poids: 1.1, mots: "cloture mur muret maconnerie macon beton dalle fondation fondations escalier terrassement", r: "Nous réalisons les fondations, dalles, murs, clôtures et escaliers. Tout commence par le sol : c'est lui qui décide du type de fondations. Une visite est donc indispensable avant de chiffrer.", page: ["metiers", "Voir tous les métiers"] },
     { id: "ferraillage", mots: "ferraillage ferrailleur ferrailler armature armatures acier poteau poteaux poutre poutres coffrage", poids: 1.2, phrases: ["combien de fer"], r: "Les armatures en acier donnent sa résistance au béton. Leur diamètre, leur espacement et leur enrobage doivent suivre le plan de structure et être contrôlés avant de couler. Sylvain, notre chef ferrailleur, s'en occupe.", page: ["metiers", "Voir tous les métiers"] },
     { id: "petits", mots: "petit petits reparation reparer depannage bricolage ponctuel", r: "Oui, nous intervenons aussi pour de petits travaux. Décrivez le besoin et envoyez une photo sur WhatsApp : c'est souvent suffisant pour savoir quoi faire." },
-    { id: "gestion", mots: "gestion gerer louer location locataire loyer loyers bail", r: "Nous pouvons gérer votre bien : mise en location, loyers, états des lieux et entretien. Vous recevez un compte rendu et vous validez les dépenses.", page: ["gestion-immobiliere", "Voir la gestion immobilière"] },
+    { id: "gestion", poids: 1.3, mots: "gestion gerer louer location locataire loyer loyers bail vendre vente agence mandat", r: "Nous pouvons louer, vendre ou gérer votre bien. Nous le filmons une fois en 360°, puis seules les personnes vraiment intéressées se déplacent. Vous recevez un compte rendu et vous validez les dépenses.", page: ["agence-immobiliere", "Confier mon bien"] },
+    { id: "recherche", poids: 1.5, mots: "appartement studio logement", phrases: ["maison a louer", "je cherche une maison", "je cherche un appartement", "je cherche un logement", "acheter une maison", "a louer"], r: "Donnez-nous vos critères : ville, quartier, budget et nombre de chambres. Vous regardez le bien en 360° sur votre téléphone, puis vous venez seulement s'il vous convient. La visite est gratuite.", page: ["agence-immobiliere", "Donner mes critères"] },
+    { id: "visite", poids: 2, mots: "demarcheur demarcheurs 360 virtuelle 3d", phrases: ["frais de visite", "payer la visite", "payer pour visiter"], r: "Chez Maisons Fritz, la visite est toujours gratuite. Vous regardez d'abord le bien en 360° sur votre téléphone. Si quelqu'un vous demande de payer pour visiter en notre nom, ne payez pas et prévenez-nous.", page: ["agence-immobiliere", "Voir l'agence immobilière"] },
     { id: "diaspora", poids: 1.2, mots: "etranger france europe diaspora distance canada belgique visio paris", r: "Beaucoup de projets se préparent depuis l'étranger. Vous recevez des photos et un point chaque semaine, et nous vous appelons en vidéo depuis le chantier. On peut commencer par un appel vidéo." },
     { id: "zone", mots: "ville zone quartier pointe-noire pointe noire brazzaville dolisie congo intervenez situe adresse bureau", r: "Nous travaillons surtout à Pointe-Noire et à Brazzaville. Pour une autre ville du Congo, donnez-la à l'équipe : elle vous dira si une intervention est possible." },
     { id: "saison", mots: "pluie pluies saison periode seche", r: "La grande saison sèche, de juin à septembre environ, facilite les fouilles et les fondations. Pour en profiter, il vaut mieux préparer les plans et le devis plusieurs mois avant." },
@@ -94,7 +96,7 @@
 .as input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:1.5px solid #75828e;border-radius:24px;font:inherit;font-size:1rem;color:inherit;background:#fff}
 .as form button{min-height:48px;padding:0 18px;border:0;border-radius:24px;background:var(--encre);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 @media(min-width:760px){.as{inset:auto 24px 24px auto;width:410px;height:min(76vh,640px);border-radius:14px;box-shadow:0 12px 48px rgb(15 32 50/.4)}}
-@media(min-width:1180px){.as-btn{right:24px;bottom:24px}.as-hint{right:24px;bottom:90px}}`;
+@media(min-width:1270px){.as-btn{right:24px;bottom:24px}.as-hint{right:24px;bottom:90px}}`;
   const el = (tag, o = {}, ...k) => { const e = document.createElement(tag); for (const [a, v] of Object.entries(o)) { if (a === "class") e.className = v; else if (a.startsWith("on")) e[a] = v; else e.setAttribute(a, v); } e.append(...k); return e; };
   const mono = !!document.querySelector("[data-p]"); // version en une seule page
   const lien = (p) => (mono ? "#/" : "/") + p;
@@ -124,7 +126,7 @@
   const RDV = { t: "Prendre rendez-vous", go: 1, f: () => { log.append(el("p", { class: "u" }, "Prendre rendez-vous")); demarrerRdv(); } };
 
   const ETAPES = [
-    { k: "Projet", q: "Très bien, fixons un rendez-vous. C'est pour quel projet ?", c: ["Construire une maison", "Rénover", "Travaux ou réparation", "Acheter sur plan (VEFA)", "Gérer un bien"] },
+    { k: "Projet", q: "Très bien, fixons un rendez-vous. C'est pour quel projet ?", c: ["Construire une maison", "Rénover", "Travaux ou réparation", "Acheter sur plan (VEFA)", "Louer, vendre ou gérer un bien"] },
     { k: "Lieu du projet", q: "Dans quelle ville et quel quartier ?", c: ["Pointe-Noire", "Brazzaville"] },
     { k: "Type de rendez-vous", q: "Comment préférez-vous échanger ?", c: ["Visite sur place", "Appel téléphonique", "Appel vidéo"] },
     { k: "Disponibilité", q: "Quand êtes-vous disponible ? Vous pouvez écrire un jour et une heure.", c: ["Dès que possible", "Cette semaine", "La semaine prochaine", "Le week-end"] },

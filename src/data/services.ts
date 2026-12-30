@@ -62,23 +62,4 @@ export const SERVICES: Record<string, Service> = {
     ],
     note: { title: "Une fuite ou un danger électrique ?", text: "Coupez l'eau ou le courant si vous pouvez le faire sans risque, puis envoyez-nous une photo sur WhatsApp." },
   },
-  gestion: {
-    slug: "gestion-immobiliere", title: "Votre bien loué, entretenu et suivi", project: "Gestion immobilière",
-    description: "Gestion immobilière au Congo : location, entretien et suivi pour propriétaires sur place ou à l'étranger.",
-    intro: "Nous construisons des maisons, nous savons donc aussi les entretenir. Confiez-nous votre logement, que vous soyez au Congo ou à l'étranger.",
-    included: [
-      { title: "Mise en location", text: "Annonce, visites et étude des dossiers." },
-      { title: "Suivi des loyers", text: "Encaissement, reçus et relances." },
-      { title: "État des lieux", text: "Constat écrit et photos à l'entrée et à la sortie." },
-      { title: "Entretien et réparations", text: "Nos équipes interviennent après votre accord." },
-    ],
-    stepsTitle: "Comment nous confier votre bien",
-    steps: [
-      { title: "On visite le logement", text: "Nous relevons son état et les travaux à prévoir." },
-      { title: "On fixe les conditions", text: "Loyer, missions et honoraires sont écrits dans un mandat." },
-      { title: "On s'occupe du quotidien", text: "Locataire, loyers, entretien et petites réparations." },
-      { title: "Vous gardez la main", text: "Vous recevez un compte rendu et vous validez les dépenses." },
-    ],
-    note: { title: "Des travaux avant de louer ?", text: "La même équipe peut remettre le logement en état, puis le gérer." },
-  },
 };

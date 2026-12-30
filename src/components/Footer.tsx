@@ -8,7 +8,7 @@ export function Footer() {
       <div className="wrap footer-in">
         <div>
           <Image src="/logo/logo-blanc.png" alt="Maisons Fritz" width={440} height={114} />
-          <p>Construction, rénovation et gestion immobilière à Pointe-Noire et à Brazzaville.</p>
+          <p>Construction, rénovation et agence immobilière à Pointe-Noire et à Brazzaville.</p>
         </div>
         <nav aria-label="Pied de page">
           {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}

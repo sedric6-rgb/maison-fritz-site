@@ -5,6 +5,8 @@ export const SITE = {
   phoneLabel: "+242 06 593 43 79",
   phone: "+242065934379",
   whatsapp: "242065934379",
+  /** Adresse des annonces. Vide = bouton masqué (congotoit.com ne répondait pas le 30/12/2026). */
+  congotoit: "" as string,
   email: "contact@maisonfritz.com",
 };
 
@@ -16,7 +18,7 @@ export const NAV = [
   { href: "/renovation", label: "Rénovation" },
   { href: "/metiers", label: "Métiers" },
   { href: "/vefa", label: "VEFA" },
-  { href: "/gestion-immobiliere", label: "Gestion" },
+  { href: "/agence-immobiliere", label: "Agence immobilière" },
   { href: "/realisations", label: "Avant / après" },
   { href: "/galerie", label: "Galerie" },
   { href: "/equipe", label: "Équipe" },

@@ -3,7 +3,7 @@ import base64,re,glob,json
 from playwright.sync_api import sync_playwright
 R="/home/claude/maison-fritz-site/"
 b64=lambda f:base64.b64encode(open(f,"rb").read()).decode()
-P=["index","construction","renovation","metiers","vefa","gestion-immobiliere","realisations","galerie","equipe","conseils","devis"]
+P=["index","construction","renovation","metiers","vefa","agence-immobiliere","realisations","galerie","equipe","conseils","devis"]
 pages={}
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={"width":390,"height":844})
@@ -36,8 +36,9 @@ Object.entries(forms).forEach(([k,f])=>{const r=$$('[name=kind]',f);r[0].onchang
 f.onsubmit=e=>{e.preventDefault();const L={projet:'Projet',ville:'Ville et quartier',surface:'Surface',budget:'Budget',date:'Date souhaitée',moment:'Moment',lieu:'Rendez-vous',nom:'Nom',tel:'Téléphone',details:'Détails'};const d=new FormData(f);
 const t=['Bonjour Maisons Fritz, je souhaite '+(k==='rdv'?'un rendez-vous':'un devis')+'.',''].concat(Object.keys(L).filter(x=>(d.get(x)||'').trim()).map(x=>L[x]+' : '+(x==='date'?new Date(d.get(x)+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):d.get(x)))).join('\n');
 const s=document.createElement('div');s.className='sent';s.innerHTML='<h2>Il reste une étape : envoyer le message</h2><p>Votre demande est prête. Appuyez sur le bouton, puis sur Envoyer dans WhatsApp.</p><pre></pre><div class="actions"><a class="btn btn-yellow" target="_blank" rel="noopener">Ouvrir WhatsApp</a></div>';$('pre',s).textContent=t;$('a',s).href='https://wa.me/242065934379?text='+encodeURIComponent(t);f.replaceWith(s);s.scrollIntoView({block:'center'})}});
-function go(path){const [p,q]=path.replace(/^\//,'').split('?');const t=$$('[data-p]').find(x=>x.dataset.p===p)||$('[data-p=""]');$$('[data-p]').forEach(x=>x.hidden=x!==t);const s=new URLSearchParams(q||'');if(p==='devis')useForm(s.get('type')==='rdv'?'rdv':'devis',s.get('projet'));$$('.nav-desk a,.menu nav a').forEach(a=>a.getAttribute('href')==='#/'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));setMenu(false);window.scrollTo({top:0,behavior:'instant'})}
+function go(path){let [p,q]=path.replace(/^\//,'').split('?');if(p==='gestion-immobiliere')p='agence-immobiliere';const t=$$('[data-p]').find(x=>x.dataset.p===p)||$('[data-p=""]');$$('[data-p]').forEach(x=>x.hidden=x!==t);const s=new URLSearchParams(q||'');if(p==='devis')useForm(s.get('type')==='rdv'?'rdv':'devis',s.get('projet'));$$('.nav-desk a,.menu nav a').forEach(a=>a.getAttribute('href')==='#/'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));setMenu(false);window.scrollTo({top:0,behavior:'instant'})}
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';if(h.startsWith('#/')){e.preventDefault();go(h.slice(1))}else if(h.startsWith('#')){e.preventDefault();const t=document.getElementById(h.slice(1));t&&t.scrollIntoView()}});
+$$('form[data-intro]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const t=[f.dataset.intro,''].concat([...new FormData(f)].filter(x=>x[1].trim()).map(x=>x[0]+' : '+x[1])).join('\n');window.open('https://wa.me/242065934379?text='+encodeURIComponent(t),'_blank','noopener')});
 const house=$('.house'),map=[5,0,1,2,3,4],layers=$$('.layer',house),btns=$$('.stages button',house),play=$('.textlink',house);let timer;
 function stage(n){layers.forEach((l,i)=>{l.classList.toggle('is-built',n>=map[i]);l.classList.toggle('is-now',n===map[i])});btns.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('.house-text',house).textContent=ST[n][1];const b=btns[n];b.parentNode.scrollTo({left:b.offsetLeft-60})}
 const stop=()=>{clearInterval(timer);timer=0;play.textContent='Voir la maison se construire'};
