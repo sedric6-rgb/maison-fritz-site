@@ -156,8 +156,10 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
 .hero-copy h2+p{margin-top:16px}
 .constats{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:26px -20px 0;padding:0 20px 14px}.constats li{flex:0 0 78%;scroll-snap-align:center}.constats div{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;margin-bottom:12px}.constats img{object-fit:cover}.constats p{color:var(--gris)}
 .visite figcaption{color:#c9d8e7}
+.facade-photo{position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:var(--beton);max-width:520px}.facade-photo img{object-fit:cover}.facade-photo b{position:absolute;left:44%;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--jaune);color:var(--encre);font-size:1.35rem;box-shadow:0 0 0 4px #0b223966}
+.couches{counter-reset:c;margin:22px 0 26px;display:grid;gap:18px}.couches li{counter-increment:c;position:relative;padding-left:58px}.couches li::before{content:counter(c);position:absolute;left:0;top:2px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--jaune);font-weight:700;font-size:1.2rem}.couches p{color:var(--gris)}
 @media(min-width:760px){
- .gallery{grid-template-columns:1fr 1fr;max-width:1000px}.gallery figure:not(.tall){grid-column:1/-1}
+ .gallery{grid-template-columns:1fr 1fr;max-width:1000px}.gallery figure:not(.tall){grid-column:1/-1}.gallery:has(figure:nth-child(4)){grid-template-columns:repeat(4,1fr);gap:18px;max-width:none}
  .rooms{grid-template-columns:1fr 1fr;max-width:1000px}
  .wrap{padding-inline:36px}
  .band,.abroad{padding-block:88px}.page-head{padding-block:80px}

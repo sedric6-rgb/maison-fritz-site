@@ -1,5 +1,13 @@
 export type Photo = { src: string; title: string; text: string; tall?: boolean };
 
+/** Chantiers en cours : photos réelles, seulement éclaircies et recadrées. */
+export const WORK_PHOTOS: Photo[] = [
+  { src: "/photos/chantier-enduit.webp", title: "Enduit à la main", text: "Le mortier est projeté à la truelle, puis dressé.", tall: true },
+  { src: "/photos/chantier-facade.webp", title: "Façade en cours", text: "Les encadrements de fenêtres sont posés avant la fin de l'enduit.", tall: true },
+  { src: "/photos/chantier-echafaudage.webp", title: "Grand mur enduit", text: "Fenêtres posées, échafaudage sur toute la longueur.", tall: true },
+  { src: "/photos/chantier-soir.webp", title: "Fin de journée sur le chantier", text: "Mur enduit, avant les menuiseries et la peinture.", tall: true },
+];
+
 /** Photos réelles, prises sur place. */
 export const SITE_PHOTOS: Photo[] = [
   { src: "/photos/salon-actuel.webp", title: "Salon à rénover", text: "Saignées rebouchées, plafond et peinture à reprendre.", tall: true },

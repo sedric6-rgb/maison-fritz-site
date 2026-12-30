@@ -88,6 +88,24 @@ export function ProjectCompare() {
   );
 }
 
+const COATS = [
+  { title: "Le mur en blocs", text: "Il est mouillé et nettoyé pour que le mortier accroche.", top: "11%" },
+  { title: "La couche d'accroche", text: "Rugueuse exprès : c'est elle qui tient tout le reste.", top: "39%" },
+  { title: "L'enduit dressé", text: "Lissé à la règle, il protège de la pluie et reçoit la peinture.", top: "73%" },
+];
+
+/** Photo réelle d'un chantier : les trois couches se voient sur le même mur. */
+export function Facade() {
+  return (
+    <section className="band"><div className="wrap split facade">
+      <div className="facade-photo"><Image src="/photos/chantier-facade.webp" alt="Façade en chantier : blocs en haut, couche d'accroche au milieu, enduit lissé en bas" fill sizes="(max-width:760px) 100vw, 45vw" />{COATS.map((c, i) => <b key={c.title} style={{ top: c.top }} aria-hidden="true">{i + 1}</b>)}</div>
+      <div><h2>Un beau mur se joue avant la peinture</h2><p>Cette photo vient d&apos;un chantier en cours. On y voit les trois étapes d&apos;un enduit qui dure.</p>
+        <ol className="couches">{COATS.map((c) => <li key={c.title}><h3>{c.title}</h3><p>{c.text}</p></li>)}</ol>
+        <Link className="btn btn-dark" href="/galerie">Voir nos chantiers</Link></div>
+    </div></section>
+  );
+}
+
 const FINDINGS = [
   { photo: "dalle", title: "Une dalle fissurée", text: "On cherche d'abord pourquoi elle bouge, puis on reprend le sol." },
   { photo: "humidite", title: "Un bas de mur humide", text: "On traite l'eau avant de repeindre, sinon la tache revient." },
@@ -113,6 +131,7 @@ export function ServicePage({ id }: { id: keyof typeof SERVICES }) {
       <PageHead title={s.title} intro={s.intro}>
         <div className="actions"><Link className="btn btn-yellow" href={`/devis?projet=${encodeURIComponent(s.project)}`}>Demander un devis</Link></div>
       </PageHead>
+      {id === "construction" && <Facade />}
       {id === "construction" && <section className="band grey"><div className="wrap split"><div><h2>De votre terrain à votre maison</h2><p>Faites glisser la barre jaune pour voir le projet apparaître.</p></div><ProjectCompare /></div></section>}
       <section className="band"><div className="wrap">
         <h2>Ce que nous prenons en charge</h2>

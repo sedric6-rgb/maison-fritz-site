@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ScrollRenovation, VirtualTour } from "@/components/Corridor";
-import { Cta, ProjectCompare, TeamList } from "@/components/Blocks";
+import { Cta, Facade, ProjectCompare, TeamList } from "@/components/Blocks";
 import { TRADE_GROUPS } from "@/data/trades";
 import { FAQ } from "@/data/advice";
 
@@ -35,6 +35,8 @@ export default function Home() {
         <div><h2>Du terrain vide à votre future maison</h2><p>Un vrai terrain, et la maison que nous imaginons dessus. Faites glisser la barre jaune. Et le vôtre, à quoi ressemblera-t-il ?</p><Link className="textlink" href="/construction">Comment nous construisons</Link></div>
         <ProjectCompare />
       </div></section>
+
+      <Facade />
 
       <ScrollRenovation />
 
