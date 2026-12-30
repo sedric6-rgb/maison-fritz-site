@@ -1,6 +1,6 @@
 /* Consultation hors ligne. La version et PHOTOS sont remplis par generer.py. */
-// version 5d59a750fc
-const PHOTOS = ["photos/bifalda.webp", "photos/couloir-actuel.webp", "photos/couloir-projet.webp", "photos/nephly-mavinga-2.webp", "photos/ntsimba.webp", "photos/projet-villa.webp", "photos/salon-actuel.webp", "photos/salon-projet.webp", "photos/sylvain.webp", "photos/terrain.webp", "photos/villa-entree.webp", "photos/villa-soir.webp", "photos/visite-dalle.webp", "photos/visite-evier.webp", "photos/visite-humidite.webp", "photos/visite-mur.webp"];
+// version 50e372fda5
+const PHOTOS = ["photos/bifalda.webp", "photos/chantier-echafaudage.webp", "photos/chantier-enduit.webp", "photos/chantier-facade.webp", "photos/chantier-soir.webp", "photos/couloir-actuel.webp", "photos/couloir-projet.webp", "photos/nephly-mavinga-2.webp", "photos/ntsimba.webp", "photos/projet-villa.webp", "photos/salon-actuel.webp", "photos/salon-projet.webp", "photos/sylvain.webp", "photos/terrain.webp", "photos/villa-entree.webp", "photos/villa-soir.webp", "photos/visite-dalle.webp", "photos/visite-evier.webp", "photos/visite-humidite.webp", "photos/visite-mur.webp"];
 const PAGES = "fritz-page", IMAGES = "fritz-photos";
 const ACCUEIL = new URL("./", self.registration.scope).href;
 
