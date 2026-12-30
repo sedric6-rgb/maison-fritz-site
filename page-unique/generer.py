@@ -45,6 +45,7 @@ const stop=()=>{clearInterval(timer);timer=0;play.textContent='Voir la maison se
 btns.forEach((b,i)=>b.onclick=()=>{stop();stage(i)});
 play.onclick=()=>{if(timer)return stop();let n=0;stage(0);play.textContent='Mettre en pause';timer=setInterval(()=>{n++;stage(n);if(n>=5)stop()},1300)};
 $$('.ba').forEach(b=>{$('input',b).oninput=e=>b.style.setProperty('--p',e.target.value+'%')});
+const lireLien=()=>{if(location.hash.startsWith('#/'))go(location.hash.slice(1))};addEventListener('hashchange',lireLien);lireLien();
 """
 open("/home/claude/apercu/index.html","w").write(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{HEAD}<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><style>:root{{color-scheme:light}}{css}</style></head><body>{body}<script>{js}</script><script>{open(R+"public/assistant.js").read()}</script><script>{open(R+"page-unique/horsligne.js").read()}</script></body></html>')
 import shutil,os,hashlib
