@@ -107,6 +107,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
 .jump{display:flex;gap:24px;font-weight:700}.jump a{padding-block:10px}
 .included{margin-top:28px;border-top:3px solid var(--encre)}.included div{padding:18px 0;border-bottom:1px solid var(--trait)}
 .included dt{font-weight:700;font-size:1.2rem}.included dd{color:var(--gris)}
+.prices{margin-top:28px;border-top:3px solid var(--encre);max-width:820px}.prices div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:18px 0;border-bottom:1px solid var(--trait)}.prices dt{font-weight:700;font-size:1.2rem}.prices dt span{display:block;font-weight:400;font-size:1.0625rem;color:var(--gris)}.prices dd{font-family:var(--display);font-size:1.7rem;line-height:1.1;color:var(--plan);white-space:nowrap}
 .steps{counter-reset:s;margin-top:32px;display:grid;gap:26px}
 .steps li{counter-increment:s;position:relative;padding-left:60px;min-height:48px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;font-family:var(--display);font-size:3rem;line-height:.95;color:var(--plan)}

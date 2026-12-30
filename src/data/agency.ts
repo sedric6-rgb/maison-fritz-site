@@ -27,3 +27,9 @@ export const MANAGEMENT = [
   { title: "État des lieux", text: "Constat écrit et photos à l'entrée et à la sortie." },
   { title: "Entretien et réparations", text: "Nos équipes du bâtiment interviennent après votre accord." },
 ];
+/** Prix validés le 30/12/2026. */
+export const TOUR_PRICES = [
+  { title: "Studio ou appartement", text: "1 à 2 chambres", price: "15 000 FCFA" },
+  { title: "Maison", text: "3 à 4 chambres", price: "25 000 FCFA" },
+  { title: "Grande villa", text: "5 chambres et plus", price: "40 000 FCFA" },
+];

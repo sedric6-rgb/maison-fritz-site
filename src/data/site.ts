@@ -7,7 +7,7 @@ export const SITE = {
   whatsapp: "242065934379",
   /** Adresse des annonces. Vide = bouton masqué (congotoit.com ne répondait pas le 30/12/2026). */
   congotoit: "" as string,
-  email: "contact@maisonfritz.com",
+  email: "maisonsfritz@gmail.com",
 };
 
 export const whatsappLink = (text: string) =>

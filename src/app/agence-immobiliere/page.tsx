@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cta, PageHead } from "@/components/Blocks";
 import { OwnerForm, SeekerForm } from "@/components/AgencyForms";
 import { SITE } from "@/data/site";
-import { GUARD, MANAGEMENT, OWNER_BENEFITS, OWNER_STEPS, SEEKER_STEPS } from "@/data/agency";
+import { GUARD, MANAGEMENT, OWNER_BENEFITS, OWNER_STEPS, SEEKER_STEPS, TOUR_PRICES } from "@/data/agency";
 
 export const metadata: Metadata = { title: "Agence immobilière", description: "Vente, location et gestion à Pointe-Noire et Brazzaville. Visite 360° avant de vous déplacer et aucun frais de visite." };
 
@@ -22,17 +22,23 @@ export default function Page() {
         <Included items={OWNER_BENEFITS} />
         <Steps items={OWNER_STEPS} />
       </div></section>
-      <section className="band grey"><div className="wrap split top">
-        <div><h2>Confiez-nous votre bien</h2><p>Répondez à ces questions, nous vous rappelons pour fixer le passage. Le prix de la visite 360° vous est annoncé avant le passage, sans surprise.</p></div>
+      <section className="band grey"><div className="wrap">
+        <h2>Le prix de la visite 360°</h2>
+        <p className="lead">Le propriétaire paie une seule fois, selon la taille du bien. Le locataire ou l&apos;acheteur ne paie rien pour visiter.</p>
+        <dl className="prices">{TOUR_PRICES.map((p) => <div key={p.title}><dt>{p.title}<span>{p.text}</span></dt><dd>{p.price}</dd></div>)}</dl>
+        <aside className="note"><h3>Déduit avec un mandat exclusif</h3><p>Si vous confiez votre bien uniquement à Maisons Fritz, ce montant est déduit de nos honoraires à la signature. Sans exclusivité, il n&apos;est pas déduit.</p></aside>
+      </div></section>
+      <section className="band"><div className="wrap split top">
+        <div><h2>Confiez-nous votre bien</h2><p>Répondez à ces questions, nous vous rappelons pour fixer le passage. Un reçu vous est remis à chaque paiement.</p></div>
         <OwnerForm />
       </div></section>
 
-      <section className="band" id="recherche"><div className="wrap">
+      <section className="band grey" id="recherche"><div className="wrap">
         <h2>Locataire ou acheteur&nbsp;: zéro frais de visite</h2>
         <Steps items={SEEKER_STEPS} />
         <aside className="note"><h3>{GUARD.title}</h3><p>{GUARD.text} <a href={`tel:${SITE.phone}`}>{SITE.phoneLabel}</a></p></aside>
       </div></section>
-      <section className="band grey"><div className="wrap split top">
+      <section className="band"><div className="wrap split top">
         <div><h2>Dites-nous ce que vous cherchez</h2>
           {SITE.congotoit
             ? <><p>Nos biens sont publiés sur CongoToit. Si vous n&apos;y trouvez pas le vôtre, laissez-nous vos critères.</p><a className="btn btn-dark" href={SITE.congotoit} target="_blank" rel="noopener noreferrer">Voir les annonces</a></>
@@ -41,7 +47,7 @@ export default function Page() {
         <SeekerForm />
       </div></section>
 
-      <section className="band"><div className="wrap">
+      <section className="band grey"><div className="wrap">
         <h2>Après la signature, nous gérons aussi votre bien</h2>
         <p className="lead">Pour les propriétaires qui vivent à l&apos;étranger ou qui veulent être tranquilles.</p>
         <Included items={MANAGEMENT} />
