@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { House } from "@/components/House";
+import { ScrollRenovation } from "@/components/Corridor";
 import { Cta, ProjectCompare, TeamList } from "@/components/Blocks";
 import { TRADE_GROUPS } from "@/data/trades";
 import { FAQ } from "@/data/advice";
@@ -28,6 +29,8 @@ export default function Home() {
         <h2>De quoi avez-vous besoin ?</h2>
         <ul>{OFFERS.map((o) => <li key={o.href}><Link href={o.href}><strong>{o.title}</strong><span>{o.text}</span></Link></li>)}</ul>
       </div></section>
+
+      <ScrollRenovation />
 
       <section className="band grey"><div className="wrap">
         <div className="row-head"><h2>Tous les métiers du bâtiment</h2><Link className="textlink" href="/metiers">Voir le détail des travaux</Link></div>

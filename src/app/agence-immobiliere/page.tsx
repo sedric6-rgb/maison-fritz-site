@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cta, PageHead } from "@/components/Blocks";
+import { VirtualTour } from "@/components/Corridor";
 import { OwnerForm, SeekerForm } from "@/components/AgencyForms";
 import { SITE } from "@/data/site";
 import { GUARD, MANAGEMENT, OWNER_BENEFITS, OWNER_STEPS, SEEKER_STEPS, TOUR_PRICES } from "@/data/agency";
@@ -16,6 +17,10 @@ export default function Page() {
         <div className="actions"><a className="btn btn-yellow" href="#proprietaire">Confier mon bien</a><a className="btn btn-line" href="#recherche">Chercher un bien</a></div>
       </PageHead>
 
+      <section className="band visite"><div className="wrap split">
+        <div><h2>Essayez la visite 3D, ici même</h2><p>Avancez dans ce couloir comme si vous y étiez. Touchez « Voir avant travaux » pour découvrir son état actuel.</p><p className="small">Démonstration avec une image de projet. Pour votre bien, la visite est faite à partir de vraies prises de vue.</p></div>
+        <VirtualTour />
+      </div></section>
       <section className="band" id="proprietaire"><div className="wrap">
         <h2>Propriétaire&nbsp;: moins de passage chez vous</h2>
         <p className="lead">Nous venons une seule fois filmer votre bien en 360°. Les curieux visitent en ligne, et seules les personnes vraiment intéressées se déplacent.</p>

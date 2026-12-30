@@ -21,6 +21,7 @@ css=f'@font-face{{font-family:"Archivo Variable";font-weight:100 900;src:url(dat
 main="".join(f'<div data-p="{"" if u=="index" else u}" {"" if u=="index" else "hidden"}>{h}</div>' for u,h in pages.items())
 body=header+menu.replace('class="menu"','class="menu" hidden',1)+f'<main id="contenu">{main}</main>'+foot+bar+f'<template id="rdv">{form(rdv)}</template>'
 body=re.sub(r' (srcset|sizes)="[^"]*"',"",body)
+body=re.sub(r'<canvas[^>]*>','<canvas aria-hidden="true">',body);body=re.sub(r'(class="cl-(?:defile|visite))[^"]*"',r'\1"',body)
 for n in("noir","blanc"): body=body.replace(f'/logo/logo-{n}.png',f'data:image/png;base64,{b64(R+f"public/logo/logo-{n}.png")}')
 body=body.replace('"/photos/','"photos/')
 body=re.sub(r'href="/([^"/]*)"',r'href="#/\1"',body)
@@ -33,7 +34,7 @@ burger.onclick=()=>setMenu(menu.style.display==='none');
 const devis=$('[data-p=devis]'),forms={devis:$('form',devis),rdv:$('#rdv').content.firstElementChild};
 function useForm(k,projet){const cur=$('form',devis)||$('.sent',devis);if(!cur)return;if(cur!==forms[k])cur.replaceWith(forms[k]);const f=forms[k];const r=$$('[name=kind]',f);r[0].checked=k==='devis';r[1].checked=k==='rdv';if(projet)f.projet.value=projet}
 Object.entries(forms).forEach(([k,f])=>{const r=$$('[name=kind]',f);r[0].onchange=()=>useForm('devis',f.projet.value);r[1].onchange=()=>useForm('rdv',f.projet.value);
-f.onsubmit=e=>{e.preventDefault();const L={projet:'Projet',ville:'Ville et quartier',surface:'Surface',budget:'Budget',date:'Date souhaitée',moment:'Moment',lieu:'Rendez-vous',nom:'Nom',tel:'Téléphone',details:'Détails'};const d=new FormData(f);
+f.onsubmit=e=>{e.preventDefault();const L={projet:'Projet',ville:'Ville et quartier',surface:'Surface',budget:'Budget',delai:'Délai',date:'Date souhaitée',moment:'Moment',lieu:'Rendez-vous',nom:'Nom',tel:'Téléphone',details:'Détails'};const d=new FormData(f);
 const t=['Bonjour Maisons Fritz, je souhaite '+(k==='rdv'?'un rendez-vous':'un devis')+'.',''].concat(Object.keys(L).filter(x=>(d.get(x)||'').trim()).map(x=>L[x]+' : '+(x==='date'?new Date(d.get(x)+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):d.get(x)))).join('\n');
 const s=document.createElement('div');s.className='sent';s.innerHTML='<h2>Il reste une étape : envoyer le message</h2><p>Votre demande est prête. Appuyez sur le bouton, puis sur Envoyer dans WhatsApp.</p><pre></pre><div class="actions"><a class="btn btn-yellow" target="_blank" rel="noopener">Ouvrir WhatsApp</a></div>';$('pre',s).textContent=t;$('a',s).href='https://wa.me/242065934379?text='+encodeURIComponent(t);f.replaceWith(s);s.scrollIntoView({block:'center'})}});
 function go(path){let [p,q]=path.replace(/^\//,'').split('?');if(p==='gestion-immobiliere')p='agence-immobiliere';const t=$$('[data-p]').find(x=>x.dataset.p===p)||$('[data-p=""]');$$('[data-p]').forEach(x=>x.hidden=x!==t);const s=new URLSearchParams(q||'');if(p==='devis')useForm(s.get('type')==='rdv'?'rdv':'devis',s.get('projet'));$$('.nav-desk a,.menu nav a').forEach(a=>a.getAttribute('href')==='#/'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));setMenu(false);window.scrollTo({top:0,behavior:'instant'})}
@@ -45,6 +46,8 @@ const stop=()=>{clearInterval(timer);timer=0;play.textContent='Voir la maison se
 btns.forEach((b,i)=>b.onclick=()=>{stop();stage(i)});
 play.onclick=()=>{if(timer)return stop();let n=0;stage(0);play.textContent='Mettre en pause';timer=setInterval(()=>{n++;stage(n);if(n>=5)stop()},1300)};
 $$('.ba').forEach(b=>{$('input',b).oninput=e=>b.style.setProperty('--p',e.target.value+'%')});
+"""+open(R+"src/lib/couloir3d.js").read().replace("export function","function")+r"""
+$$('[data-couloir]').forEach(couloir);
 const lireLien=()=>{if(location.hash.startsWith('#/'))go(location.hash.slice(1))};addEventListener('hashchange',lireLien);lireLien();
 """
 open("/home/claude/apercu/index.html","w").write(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{HEAD}<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><style>:root{{color-scheme:light}}{css}</style></head><body>{body}<script>{js}</script><script>{open(R+"public/assistant.js").read()}</script><script>{open(R+"page-unique/horsligne.js").read()}</script></body></html>')
@@ -60,6 +63,6 @@ with sync_playwright() as p:
     for u in P[1:]:
         g.click(".burger");g.click(f'.menu a[href="#/{u}"]');h=g.locator("[data-p]:visible h1").inner_text();print(u,"|",h,g.evaluate("document.documentElement.scrollWidth"))
     g.click(".brand");g.click("text=Prendre rendez-vous");g.wait_for_selector("[name=date]:visible")
-    g.locator("form:visible [name=projet]").select_option("Rénovation");g.fill("[name=ville]","PN");g.fill("[name=date]","2027-01-12");g.fill("[name=nom]","T");g.fill("[name=tel]","06");g.click("form:visible button[type=submit]");print(g.inner_text("pre"))
+    g.locator("form:visible [name=projet][value=Rénovation]").check(force=True);g.fill("[name=ville]","PN");g.fill("[name=date]","2027-01-12");g.fill("[name=nom]","T");g.fill("[name=tel]","06");g.click("form:visible button[type=submit]");print(g.inner_text("pre"))
     g.click(".brand");g.click("button:has-text('Murs')");g.wait_for_timeout(600);g.screenshot(path="/home/claude/shots/ap2.png")
     g.click("text=Voir la maison se construire");g.wait_for_timeout(8500);print(g.inner_text(".house-text"));print(er);b.close()

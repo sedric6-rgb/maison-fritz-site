@@ -1,7 +1,16 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { PROJECT_TYPES, SITE, whatsappLink } from "@/data/site";
+import { PROJECT_TYPES, QUOTE_CHOICES, SITE, whatsappLink } from "@/data/site";
+
+/** Question à laquelle on répond d'une touche. */
+function Choice({ name, title, options, value, required }: { name: string; title: string; options: string[]; value?: string; required?: boolean }) {
+  return (
+    <fieldset className="choix"><legend>{title}</legend>
+      {options.map((o) => <label key={o}><input type="radio" name={name} value={o} defaultChecked={o === value} required={required} /><span>{o}</span></label>)}
+    </fieldset>
+  );
+}
 
 export function QuoteForm() {
   const query = useSearchParams();
@@ -15,7 +24,7 @@ export function QuoteForm() {
     const get = (k: string) => String(f.get(k) || "").trim();
     const when = get("date") ? new Date(`${get("date")}T12:00:00`).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) : "";
     const lines: [string, string][] = [
-      ["Projet", get("projet")], ["Ville et quartier", get("ville")], ["Surface", get("surface")], ["Budget", get("budget")],
+      ["Projet", get("projet")], ["Ville et quartier", get("ville")], ["Surface", get("surface")], ["Budget", get("budget")], ["Délai", get("delai")],
       ["Date souhaitée", when], ["Moment", kind === "rdv" ? get("moment") : ""], ["Rendez-vous", kind === "rdv" ? get("lieu") : ""],
       ["Nom", get("nom")], ["Téléphone", get("tel")], ["Détails", get("details")],
     ];
@@ -44,29 +53,28 @@ export function QuoteForm() {
         <label><input type="radio" name="kind" checked={kind === "devis"} onChange={() => setKind("devis")} /><span>Un devis</span></label>
         <label><input type="radio" name="kind" checked={kind === "rdv"} onChange={() => setKind("rdv")} /><span>Un rendez-vous</span></label>
       </fieldset>
-      <label>Votre projet<select name="projet" defaultValue={project} required><option value="" disabled>Choisir</option>{PROJECT_TYPES.map((p) => <option key={p}>{p}</option>)}</select></label>
-      <label>Ville et quartier du projet<input name="ville" required placeholder="Pointe-Noire, Tié-Tié" /></label>
+      <Choice name="projet" title="Votre projet" options={PROJECT_TYPES} value={project} required />
       {kind === "devis" ? (
-        <div className="two">
-          <label>Surface (facultatif)<input name="surface" placeholder="120 m²" /></label>
-          <label>Budget en FCFA (facultatif)<input name="budget" inputMode="numeric" /></label>
-        </div>
+        <>
+          <Choice name="surface" title="Surface" options={QUOTE_CHOICES.surface} />
+          <Choice name="budget" title="Budget en FCFA" options={QUOTE_CHOICES.budget} />
+          <Choice name="delai" title="Quand commencer ?" options={QUOTE_CHOICES.delai} />
+        </>
       ) : (
         <>
-          <div className="two">
-            <label>Date souhaitée<input name="date" type="date" required /></label>
-            <label>Moment<select name="moment"><option>Matin</option><option>Après-midi</option><option>Fin de journée</option></select></label>
-          </div>
-          <label>Où se voir ?<select name="lieu"><option>Sur le terrain ou le chantier</option><option>Par téléphone</option><option>En appel vidéo</option></select></label>
+          <label>Date souhaitée<input name="date" type="date" required /></label>
+          <Choice name="moment" title="Moment" options={QUOTE_CHOICES.moment} value="Matin" />
+          <Choice name="lieu" title="Où se voir ?" options={QUOTE_CHOICES.lieu} value="Sur le terrain ou le chantier" />
         </>
       )}
+      <label>Ville et quartier du projet<input name="ville" required placeholder="Pointe-Noire, Tié-Tié" /></label>
       <div className="two">
         <label>Votre nom<input name="nom" required autoComplete="name" /></label>
         <label>Téléphone<input name="tel" type="tel" required autoComplete="tel" placeholder="+242" /></label>
       </div>
-      <label>Décrivez vos travaux (facultatif)<textarea name="details" rows={4} /></label>
+      <label>Un détail à ajouter ? (facultatif)<textarea name="details" rows={2} /></label>
       <button className="btn btn-yellow" type="submit">Continuer sur WhatsApp</button>
-      <p className="small">Vos réponses partent uniquement dans votre message. Ce site ne les enregistre pas.</p>
+      <p className="small">Vous pourrez joindre des photos dans WhatsApp. Vos réponses partent uniquement dans votre message. Ce site ne les enregistre pas.</p>
     </form>
   );
 }
