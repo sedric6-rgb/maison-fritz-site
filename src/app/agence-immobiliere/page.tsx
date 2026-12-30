@@ -18,7 +18,7 @@ export default function Page() {
       </PageHead>
 
       <section className="band visite"><div className="wrap split">
-        <div><h2>Essayez la visite 3D, ici même</h2><p>Avancez dans ce couloir comme si vous y étiez. Touchez « Voir avant travaux » pour découvrir son état actuel.</p><p className="small">Démonstration avec une image de projet. Pour votre bien, la visite est faite à partir de vraies prises de vue.</p></div>
+        <div><h2>Essayez la visite 3D, ici même</h2><p>Avancez dans ce couloir comme si vous y étiez, avec votre doigt.</p><p className="small">Démonstration avec une image de projet. Pour votre bien, la visite est faite à partir de vraies prises de vue.</p></div>
         <VirtualTour />
       </div></section>
       <section className="band" id="proprietaire"><div className="wrap">

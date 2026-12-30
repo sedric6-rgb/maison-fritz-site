@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "Construction de maisons, rénovation, travaux du bâtiment, VEFA et gestion immobilière à Pointe-Noire et Brazzaville.",
   openGraph: { type: "website", locale: "fr_CG", siteName: "Maisons Fritz" },
 };
-export const viewport: Viewport = { themeColor: "#17426f" };
+export const viewport: Viewport = { themeColor: "#0b2239" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const ld = { "@context": "https://schema.org", "@type": "GeneralContractor", name: SITE.name, url: SITE.url, telephone: SITE.phone, email: SITE.email, areaServed: ["Pointe-Noire", "Brazzaville"] };

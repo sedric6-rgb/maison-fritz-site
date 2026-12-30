@@ -1,4 +1,4 @@
-HEAD='<title>Maisons Fritz | Construction et rénovation au Congo</title><meta name="description" content="Construction de maisons, rénovation, travaux du bâtiment, VEFA et gestion immobilière à Pointe-Noire et Brazzaville."><meta property="og:title" content="Maisons Fritz | Construction et rénovation au Congo"><meta property="og:description" content="Construction, rénovation et tous travaux du bâtiment à Pointe-Noire et Brazzaville. Demandez votre devis sur WhatsApp."><meta property="og:url" content="https://sedric6-rgb.github.io/maison-fritz-site/"><meta property="og:site_name" content="Maisons Fritz"><meta property="og:image" content="https://sedric6-rgb.github.io/maison-fritz-site/partage-2.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Maisons Fritz, votre maison clés en main au Congo"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website"><meta name="theme-color" content="#17426f">'
+HEAD='<title>Maisons Fritz | Construction et rénovation au Congo</title><meta name="description" content="Construction de maisons, rénovation, travaux du bâtiment, VEFA et gestion immobilière à Pointe-Noire et Brazzaville."><meta property="og:title" content="Maisons Fritz | Construction et rénovation au Congo"><meta property="og:description" content="Construction, rénovation et tous travaux du bâtiment à Pointe-Noire et Brazzaville. Demandez votre devis sur WhatsApp."><meta property="og:url" content="https://sedric6-rgb.github.io/maison-fritz-site/"><meta property="og:site_name" content="Maisons Fritz"><meta property="og:image" content="https://sedric6-rgb.github.io/maison-fritz-site/partage-2.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Maisons Fritz, votre maison clés en main au Congo"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website"><meta name="theme-color" content="#0b2239">'
 import base64,re,glob,json
 from playwright.sync_api import sync_playwright
 R="/home/claude/maison-fritz-site/"
@@ -25,8 +25,7 @@ body=re.sub(r'<canvas[^>]*>','<canvas aria-hidden="true">',body);body=re.sub(r'(
 for n in("noir","blanc"): body=body.replace(f'/logo/logo-{n}.png',f'data:image/png;base64,{b64(R+f"public/logo/logo-{n}.png")}')
 body=body.replace('"/photos/','"photos/')
 body=re.sub(r'href="/([^"/]*)"',r'href="#/\1"',body)
-st=re.findall(r'\{ label: "([^"]+)", text: "([^"]+)"',open(R+"src/components/House.tsx").read())
-js="const ST="+json.dumps(st,ensure_ascii=False)+r"""
+js=r"""
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const menu=$('.menu'),burger=$('.burger');menu.style.display='none';menu.hidden=false;
 const setMenu=o=>{menu.style.display=o?'flex':'none';burger.textContent=o?'Fermer':'Menu';burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
@@ -40,11 +39,6 @@ const s=document.createElement('div');s.className='sent';s.innerHTML='<h2>Il res
 function go(path){let [p,q]=path.replace(/^\//,'').split('?');if(p==='gestion-immobiliere')p='agence-immobiliere';const t=$$('[data-p]').find(x=>x.dataset.p===p)||$('[data-p=""]');$$('[data-p]').forEach(x=>x.hidden=x!==t);const s=new URLSearchParams(q||'');if(p==='devis')useForm(s.get('type')==='rdv'?'rdv':'devis',s.get('projet'));$$('.nav-desk a,.menu nav a').forEach(a=>a.getAttribute('href')==='#/'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));setMenu(false);window.scrollTo({top:0,behavior:'instant'})}
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';if(h.startsWith('#/')){e.preventDefault();go(h.slice(1))}else if(h.startsWith('#')){e.preventDefault();const t=document.getElementById(h.slice(1));t&&t.scrollIntoView()}});
 $$('form[data-intro]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const t=[f.dataset.intro,''].concat([...new FormData(f)].filter(x=>x[1].trim()).map(x=>x[0]+' : '+x[1])).join('\n');window.open('https://wa.me/242065934379?text='+encodeURIComponent(t),'_blank','noopener')});
-const house=$('.house'),map=[5,0,1,2,3,4],layers=$$('.layer',house),btns=$$('.stages button',house),play=$('.textlink',house);let timer;
-function stage(n){layers.forEach((l,i)=>{l.classList.toggle('is-built',n>=map[i]);l.classList.toggle('is-now',n===map[i])});btns.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('.house-text',house).textContent=ST[n][1];const b=btns[n];b.parentNode.scrollTo({left:b.offsetLeft-60})}
-const stop=()=>{clearInterval(timer);timer=0;play.textContent='Voir la maison se construire'};
-btns.forEach((b,i)=>b.onclick=()=>{stop();stage(i)});
-play.onclick=()=>{if(timer)return stop();let n=0;stage(0);play.textContent='Mettre en pause';timer=setInterval(()=>{n++;stage(n);if(n>=5)stop()},1300)};
 $$('.ba').forEach(b=>{$('input',b).oninput=e=>b.style.setProperty('--p',e.target.value+'%')});
 """+open(R+"src/lib/couloir3d.js").read().replace("export function","function")+r"""
 $$('[data-couloir]').forEach(couloir);
@@ -64,5 +58,4 @@ with sync_playwright() as p:
         g.click(".burger");g.click(f'.menu a[href="#/{u}"]');h=g.locator("[data-p]:visible h1").inner_text();print(u,"|",h,g.evaluate("document.documentElement.scrollWidth"))
     g.click(".brand");g.click("text=Prendre rendez-vous");g.wait_for_selector("[name=date]:visible")
     g.locator("form:visible [name=projet][value=Rénovation]").check(force=True);g.fill("[name=ville]","PN");g.fill("[name=date]","2027-01-12");g.fill("[name=nom]","T");g.fill("[name=tel]","06");g.click("form:visible button[type=submit]");print(g.inner_text("pre"))
-    g.click(".brand");g.click("button:has-text('Murs')");g.wait_for_timeout(600);g.screenshot(path="/home/claude/shots/ap2.png")
-    g.click("text=Voir la maison se construire");g.wait_for_timeout(8500);print(g.inner_text(".house-text"));print(er);b.close()
+    print(er);b.close()

@@ -71,11 +71,10 @@ void main(){
     ecoute(window, "scroll", defile, { passive: true }); ecoute(window, "resize", defile); defile();
   } else {
     let pas = 0, x0 = null, l0 = 0, bougeX = 0;
-    const [reculer, avancer, bascule] = racine.querySelectorAll("button"), D = [0.6, 2, 3.7, 5.3];
+    const [reculer, avancer] = racine.querySelectorAll("button"), D = [0.6, 2, 3.7, 5.3];
     const limite = () => 0.1 + 0.07 * but.d;
     const aller = (n) => { pas = Math.min(3, Math.max(0, n)); but.d = D[pas]; but.lacet = 0; reculer.disabled = pas === 0; avancer.disabled = pas === 3; racine.classList.add("touche"); relancer(); };
     ecoute(avancer, "click", () => aller(pas + 1)); ecoute(reculer, "click", () => aller(pas - 1));
-    ecoute(bascule, "click", () => { const avant = but.front > 1; but.front = avant ? 0 : 11; bascule.setAttribute("aria-pressed", String(avant)); bascule.textContent = avant ? "Voir après travaux" : "Voir avant travaux"; racine.classList.toggle("est-avant", avant); relancer(); });
     ecoute(toile, "pointerdown", (e) => { x0 = e.clientX; l0 = but.lacet; bougeX = 0; toile.setPointerCapture?.(e.pointerId); });
     ecoute(toile, "pointermove", (e) => { if (x0 === null) return; bougeX = Math.max(bougeX, Math.abs(e.clientX - x0)); but.lacet = Math.min(limite(), Math.max(-limite(), l0 - (e.clientX - x0) / toile.clientWidth)); racine.classList.add("touche"); relancer(); });
     const lacher = (e) => { if (x0 !== null && e.type === "pointerup" && bougeX < 8) aller(pas === 3 ? 0 : pas + 1); x0 = null; };

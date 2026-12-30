@@ -79,7 +79,8 @@
 
   const css = `
 .as-btn{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:24;display:flex;align-items:center;gap:9px;min-height:54px;padding:0 18px 0 14px;border:2px solid #fff;border-radius:27px;background:var(--plan);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgb(15 32 50/.35)}
-.as-btn svg{width:26px;height:26px}.as-btn[hidden],.as[hidden],.as-hint[hidden]{display:none}
+.as-btn svg{width:26px;height:26px}
+@media(max-width:759px){.as-btn{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%}.as-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}.as-btn[hidden],.as[hidden],.as-hint[hidden]{display:none}
 .as-hint{position:fixed;right:14px;bottom:calc(138px + env(safe-area-inset-bottom));z-index:24;width:min(270px,calc(100vw - 28px));background:#fff;color:var(--encre);border-radius:12px 12px 2px 12px;padding:14px 44px 14px 16px;box-shadow:0 6px 24px rgb(15 32 50/.3);line-height:1.4}
 .as-hint button{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;font:inherit;font-size:1.4rem;color:var(--gris);cursor:pointer}
 .as{position:fixed;inset:auto 0 0;z-index:40;height:min(86dvh,680px);display:flex;flex-direction:column;background:#fff;color:var(--encre);border-radius:14px 14px 0 0;box-shadow:0 0 0 100vmax rgb(15 32 50/.5);overflow:hidden}
@@ -104,7 +105,7 @@
 
   document.head.append(el("style", {}, css));
   const btn = el("button", { class: "as-btn", type: "button", "aria-haspopup": "dialog", onclick: () => ouvrir() });
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg>Une question\u00a0?';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg><span>Une question\u00a0?</span>';
   const hint = el("div", { class: "as-hint", hidden: "" }, "Un projet ou un souci dans la maison\u00a0? Je vous conseille en deux minutes.", el("button", { type: "button", "aria-label": "Fermer ce message", onclick: () => { hint.hidden = true; } }, "×"));
   const log = el("div", { class: "as-log", role: "log", "aria-live": "polite" });
   const champ = el("input", { type: "text", "aria-label": "Votre message", placeholder: "Écrivez votre question", autocomplete: "off", maxlength: "300", enterkeyhint: "send" });

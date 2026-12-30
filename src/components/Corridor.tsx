@@ -44,7 +44,6 @@ export function VirtualTour() {
       <div className="cl-boutons">
         <button type="button" className="btn btn-line">Reculer</button>
         <button type="button" className="btn btn-yellow">Avancer</button>
-        <button type="button" className="textlink" aria-pressed="false">Voir avant travaux</button>
       </div>
     </div>
   );

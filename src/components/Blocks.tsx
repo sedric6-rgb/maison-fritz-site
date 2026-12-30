@@ -28,10 +28,11 @@ export function PageHead({ title, intro, children }: { title: string; intro: str
   );
 }
 
-export function TeamList() {
+/** strip : bande à faire glisser sur l'accueil, uniquement les membres dont on a la photo. */
+export function TeamList({ strip = false }: { strip?: boolean }) {
   return (
-    <ul className="team">
-      {TEAM.map((m) => (
+    <ul className={strip ? "team bande" : "team"} {...(strip ? { tabIndex: 0, "aria-label": "Membres de l'équipe" } : {})}>
+      {TEAM.filter((m) => !strip || m.photo).map((m) => (
         <li key={m.name}>
           <div className="portrait">
             {m.photo ? <Image src={m.photo} alt={`${m.name}, ${m.role}`} fill sizes="(max-width:700px) 80vw, 33vw" /> : (
@@ -87,6 +88,24 @@ export function ProjectCompare() {
   );
 }
 
+const FINDINGS = [
+  { photo: "dalle", title: "Une dalle fissurée", text: "On cherche d'abord pourquoi elle bouge, puis on reprend le sol." },
+  { photo: "humidite", title: "Un bas de mur humide", text: "On traite l'eau avant de repeindre, sinon la tache revient." },
+  { photo: "evier", title: "Un évier extérieur usé", text: "On contrôle l'évacuation, puis on refait le carrelage." },
+  { photo: "mur", title: "Un mur de clôture noirci", text: "On nettoie, on reprend l'enduit et on protège." },
+];
+
+/** Vraies photos, prises pendant une visite. */
+export function Findings() {
+  return (
+    <section className="band grey"><div className="wrap">
+      <h2>Ce que nous repérons en visite</h2>
+      <p className="lead">De vraies photos, prises dans une maison à rénover.</p>
+      <ul className="constats">{FINDINGS.map((f) => <li key={f.photo}><div><Image src={`/photos/visite-${f.photo}.webp`} alt={f.title} fill sizes="(max-width:760px) 80vw, 25vw" /></div><h3>{f.title}</h3><p>{f.text}</p></li>)}</ul>
+    </div></section>
+  );
+}
+
 export function ServicePage({ id }: { id: keyof typeof SERVICES }) {
   const s = SERVICES[id];
   return (
@@ -94,12 +113,14 @@ export function ServicePage({ id }: { id: keyof typeof SERVICES }) {
       <PageHead title={s.title} intro={s.intro}>
         <div className="actions"><Link className="btn btn-yellow" href={`/devis?projet=${encodeURIComponent(s.project)}`}>Demander un devis</Link></div>
       </PageHead>
+      {id === "construction" && <section className="band grey"><div className="wrap split"><div><h2>De votre terrain à votre maison</h2><p>Faites glisser la barre jaune pour voir le projet apparaître.</p></div><ProjectCompare /></div></section>}
       <section className="band"><div className="wrap">
         <h2>Ce que nous prenons en charge</h2>
         <dl className="included">{s.included.map((i) => <div key={i.title}><dt>{i.title}</dt><dd>{i.text}</dd></div>)}</dl>
       </div></section>
-      {id === "renovation" && <section className="band grey"><div className="wrap"><h2>Voyez le résultat avant de commencer</h2><p className="lead">Un exemple de projet sur de vraies pièces à rénover. Faites glisser la barre jaune.</p><RenovationCompare /></div></section>}
-      <section className={`band${id === "renovation" ? "" : " grey"}`}><div className="wrap">
+      {id === "renovation" && <Findings />}
+      {id === "renovation" && <section className="band"><div className="wrap"><h2>Voyez le résultat avant de commencer</h2><p className="lead">Un exemple de projet sur de vraies pièces à rénover. Faites glisser la barre jaune.</p><RenovationCompare /></div></section>}
+      <section className={"band grey"}><div className="wrap">
         <h2>{s.stepsTitle}</h2>
         <ol className="steps">{s.steps.map((i) => <li key={i.title}><h3>{i.title}</h3><p>{i.text}</p></li>)}</ol>
         {s.note && <aside className="note"><h3>{s.note.title}</h3><p>{s.note.text}</p></aside>}
