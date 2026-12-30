@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Cta, PageHead, TeamList } from "@/components/Blocks";
 import { whatsappLink } from "@/data/site";
 
-export const metadata: Metadata = { title: "L'équipe", description: "Les responsables qui suivent votre chantier et votre dossier chez Maisons Fritz." };
+export const metadata: Metadata = { title: "L'équipe", description: "Les personnes qui suivent votre chantier et votre dossier chez Maisons Fritz." };
 export default function Page() {
   return (
     <>
-      <PageHead title="L'équipe sur votre chantier" intro="Six responsables se partagent le suivi : l'organisation, la technique, le ferraillage, les finitions, la peinture et l'administratif. Vous savez toujours à qui parler." />
+      <PageHead title="L'équipe sur votre chantier" intro="Chacun a son rôle : l'organisation, la technique, le ferraillage, la peinture et l'administratif. Vous savez toujours à qui parler." />
       <section className="band"><div className="wrap"><TeamList /></div></section>
       <section className="band grey"><div className="wrap split">
         <h2>Vous êtes du métier ?</h2>
