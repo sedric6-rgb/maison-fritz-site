@@ -189,6 +189,7 @@ const stop=()=>{clearInterval(timer);timer=0;play.textContent='Voir la maison se
 btns.forEach((b,i)=>b.onclick=()=>{stop();stage(i)});
 play.onclick=()=>{if(timer)return stop();let n=0;stage(0);play.textContent='Mettre en pause';timer=setInterval(()=>{n++;stage(n);if(n>=5)stop()},1300)};
 $$('.ba').forEach(b=>{$('input',b).oninput=e=>b.style.setProperty('--p',e.target.value+'%')});
+const lireLien=()=>{if(location.hash.startsWith('#/'))go(location.hash.slice(1))};addEventListener('hashchange',lireLien);lireLien();
 </script><script>/* Assistant du site : répond à partir des réponses ci-dessous, puis propose un rendez-vous sur WhatsApp.
    Pour ajouter une réponse : une ligne dans SUJETS (mots = mots ou débuts de mots, sans accents). */
 (() => {
