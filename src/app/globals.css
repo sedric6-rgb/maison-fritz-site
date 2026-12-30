@@ -161,7 +161,6 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
  .house-text{min-height:3.6em}
 }
 @media(min-width:1180px){
- .team{grid-template-columns:repeat(5,1fr);gap:22px}.team h3{font-size:1.65rem}
  .burger,.mobile-bar{display:none}
  .header-in{min-height:88px}.brand img{width:172px}
  .nav-desk{display:flex;gap:clamp(13px,1.6vw,22px)}.nav-desk a{font-size:.97rem;font-weight:600;text-decoration:none;padding:12px 0;border-bottom:3px solid transparent;white-space:nowrap}

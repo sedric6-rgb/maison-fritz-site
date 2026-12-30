@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "L'équipe", description: "Les respon
 export default function Page() {
   return (
     <>
-      <PageHead title="L'équipe sur votre chantier" intro="Cinq responsables se partagent le suivi : l'organisation, la technique, les finitions, la peinture et l'administratif. Vous savez toujours à qui parler." />
+      <PageHead title="L'équipe sur votre chantier" intro="Six responsables se partagent le suivi : l'organisation, la technique, le ferraillage, les finitions, la peinture et l'administratif. Vous savez toujours à qui parler." />
       <section className="band"><div className="wrap"><TeamList /></div></section>
       <section className="band grey"><div className="wrap split">
         <h2>Vous êtes du métier ?</h2>
