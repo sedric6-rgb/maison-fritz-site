@@ -1,5 +1,5 @@
 /* Consultation hors ligne. La version et PHOTOS sont remplis par generer.py. */
-// version cb0b1c3727
+// version 984e489907
 const PHOTOS = ["photos/bifalda.webp", "photos/couloir-actuel.webp", "photos/couloir-projet.webp", "photos/nephly-mavinga-2.webp", "photos/ntsimba.webp", "photos/projet-villa.webp", "photos/salon-actuel.webp", "photos/salon-projet.webp", "photos/sylvain.webp", "photos/terrain.webp"];
 const PAGES = "fritz-page", IMAGES = "fritz-photos";
 const ACCUEIL = new URL("./", self.registration.scope).href;
