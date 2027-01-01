@@ -7,5 +7,4 @@ export const TEAM: Member[] = [
   { name: "Sylvain", role: "Chef ferrailleur", does: "Prépare et pose les armatures en acier des fondations, des poteaux, des poutres et des dalles.", photo: "/photos/sylvain.webp" },
   { name: "Achille", role: "Chef peintre", does: "Prépare les murs et les façades, conseille sur les couleurs et dirige les travaux de peinture." },
   { name: "Bifalda", role: "Peintre", does: "Applique les enduits et les peintures, à l'intérieur comme en façade, dans l'équipe d'Achille.", photo: "/photos/bifalda.webp" },
-  { name: "Nephly Mavinga", role: "Responsable administrative", does: "Prépare les devis et les contrats, organise les rendez-vous et répond à vos questions sur votre dossier.", photo: "/photos/nephly-mavinga-2.webp" },
 ];
